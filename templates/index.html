@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WSD Dashboard | Word Sense Disambiguation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <main class="container">
+        <header>
+            <h1>Word Sense <span class="gradient-text">Disambiguation</span></h1>
+            <p class="subtitle">Context-based WSD using SemCor & WordNet Features</p>
+        </header>
+
+        <section class="input-section glass">
+            <div class="input-wrapper">
+                <input type="text" id="sentenceInput" placeholder="Enter a sentence to analyze..." autocomplete="off">
+                <button id="analyzeBtn">Analyze</button>
+            </div>
+            <p class="hint">Pro tip: Try sentences with ambiguous words like "bank", "interest", "plant", or "point".</p>
+        </section>
+
+        <section id="interactiveArea" class="interactive-area hidden">
+            <h3>Select a word to disambiguate:</h3>
+            <div id="tokenContainer" class="token-container"></div>
+        </section>
+
+        <section id="resultsArea" class="results-area hidden">
+            <div class="dashboard-grid">
+                <!-- Lesk Model Card -->
+                <div class="card glass model-card" id="leskCard">
+                    <div class="card-header">
+                        <span class="badge badge-blue">Knowledge-Based</span>
+                        <h2>Lesk Algorithm</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="leskResult" class="result-content">
+                            <p class="loading">Select a word first...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supervised Model Card -->
+                <div class="card glass model-card" id="supervisedCard">
+                    <div class="card-header">
+                        <span class="badge badge-purple">Supervised RF</span>
+                        <h2>Contextual Classifier</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="supResult" class="result-content">
+                            <p class="loading">Select a word first...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Senses Card -->
+            <div class="card glass full-width" id="inventoryCard">
+                <div class="card-header">
+                    <h2>WordNet <span class="gradient-text">Sense Inventory</span></h2>
+                </div>
+                <div class="card-body">
+                    <div id="inventoryResult" class="inventory-grid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
